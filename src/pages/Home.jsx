@@ -1,6 +1,6 @@
 import MovieCard from "../components/MovieCard";
 import { useState, useEffect } from "react";
-import { searchMovies, getPopularMovies } from "../services/api";
+import { searchMovies } from "../services/api";
 import "../css/Home.css";
 
 function Home() {
@@ -10,20 +10,19 @@ function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const loadPopularMovies = async () => {
-      try {
-        const popularMovies = await getPopularMovies();
-        setMovies(popularMovies);
-      } catch (err) {
-        console.log(err);
-        setError("Failed to load movies...");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadPopularMovies();
-  }, []);
+  const loadMovies = async () => {
+    try {
+      const movies = await searchMovies("batman");
+      setMovies(movies);
+    } catch (err) {
+      console.log(err);
+      setError("Failed to load movies...");
+    } finally {
+      setLoading(false);
+    }
+  };
+  loadMovies();
+}, []);
 
   const handleSearch = async (e) => {
     e.preventDefault();
